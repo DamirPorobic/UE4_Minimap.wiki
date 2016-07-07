@@ -51,6 +51,12 @@ Next, we need to set up the material, open **/Content/MiniMap/MapMaterial** and 
 
 ![Setting Map Material](https://s31.postimg.org/qg6wcwnu3/Screenshot_20160707_200624.png) 
 
-Now run the project, the Map should be working now. 
+Ok, the map should be working now. One last step is to add the correct tag to the pawns that we will track on the map. I've just created some dumpy actors and added tag "Enemy", which we have set in the previous step when creating the Widget.
 
-Stay tuned for the POIs
+![Adding the tag to pawns.](https://s32.postimg.org/hhstn7gpx/Screenshot_20160707_201506.png)  
+
+Voilà, you may hit play and check out how the map works.
+
+![Presenting the map](https://s31.postimg.org/xbbil60d7/Screenshot_20160707_202029.png)
+
+Love, Damir
