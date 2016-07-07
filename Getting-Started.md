@@ -18,21 +18,21 @@ You should get a confirmation that the assets have been migrates successfully:
 Open up **your-project** now and make sure that there is a **/Content/MiniMap/** directory and that it contains the three assets we've just migrated. You can close the UE4_Minimap project now. 
 
 ### Preparing the project
-In it's current version the the map texture is always centered at x=0,y=0 of the UE coordinate system, this means that either your level in UE4 must be also centered at x=0,y=0 or the texture must incorporate this offset. 
+In it's current version the the map texture that you use in the material is always centered at (aligned to) x=0,y=0 of the UE4 coordinate system, what does that mean? It means that when your level is starting at x=200,y=200 in UE4 and continues then down the positive x axis, then the texture which represents a map of this levekl must have this same proportional offset. 
 
-If your level (yeah, the red puddle is the level) looks like this located on the x and y plane:
+Let's add some pictures. This is a professional drawing of the Unreal Engine TopDown Example, looking from top. Notice how the platform is not centered, but slightly moved up, that's default when you create this example project. The dimension of this platform in UE4 is 1500x2000.
 
-![](https://s32.postimg.org/ihr4bhmz9/example1.png) 
+![Level on the x and y plane in UE4](https://s31.postimg.org/ewoky06ff/map.png)
 
-Then the map texture **can not** look like this, it is not proportional to the level:
+Now, when you want to represent this platform as a map, you need to cover a quadratic area, this would be the **dotted square**. Note that this is the smallest area that must be captured to have the whole platform covered and still have the quadratic form, you could capture more space as long the width and height are equal. The space that you have captured is the **LevelDimension**, in my case here it is 2000x2000, the width and height of the dotted square, we will need this value later.
 
-![](https://s32.postimg.org/awdarr2hh/example3.png)
+![Space that needs to be captured by the map](https://s32.postimg.org/tdeovvz3p/map2.png)
 
-Instead, it **must** look like this, covering the same area and having the same proportional offset to 0,0 like the level:
+The final texture would look something like this:
 
-![](https://s31.postimg.org/y7uyxgqff/example2.png)
+![Final texture](https://s32.postimg.org/ikgbrrf2t/map3.png)
 
-Another limitation is that the texture must be quadratic, **u == v**. If the level is not quadratic, then the texture can cover empty space but the dimension of the texture must have **u** equal to **v**.
+So, the texture used for the map, must be quadratic and a proportional representation of your level. The dimension of the texture is not important, though we will need it for calculation.
 
 ### Implementing the Widget
 In **your-project**, open up the Blueprint of your player character and add new **Sphere Collision** under Components, you may leave the default settings, just give it a meaningful name. The Sphere collision will be used to detect POIs in range.
@@ -41,15 +41,15 @@ In **your-project**, open up the Blueprint of your player character and add new 
 
 Next, under the **Begin Play** add following nodes:
 
-![Creating the Minimap widget](https://s32.postimg.org/knx4uvfqd/Screenshot_20160706_214546.png)
+![Creating the Minimap widget](https://s32.postimg.org/jqnhueoit/Screenshot_20160707_192911.png)
 
-Let's try to explain the numbers which I have set. The platform that you can see in my example is 1500x2000 in UE4 and it's centered at x=0,y=0 (I have moved it to x=0y=,0, by default it was at x=-210,y=0 when I've opened the project in UE4), but as explained earlier, the map texture used for the map must be quadratic, u must be equal v, so to get the right form of texture, I've added some empty white space below and above the platform on my texture so my texture has the dimension 524x524, it's quadratic. Now I've put 524 as the TextureDimension value, and the LevelDimension, is the size of UE4 space that the texture covers, in my example it's just the platform and some empty space above and below the platform, the width is 2000, so we put this value as LevelDimension.
+Just add a CreateWidget node, the select the widget class to use, which is the MiniMapWidget, and add the output to the viewport. On the Create Widget node I have set two numbers, the first is 2000, this the LevelDimension mentioned eralier, as width and height are equal, it's enough to set only one of them. The second number is 494, this is the dimension of the texture I've used, which is 494x494 pixels, again, it's enough to set only one number.
 
 The **POI_Tag** which is set in my example to **Enemy** is used to identify which actors should be tracked. You can use any string there but the same value must be set as tag under all your actors that you want to track later on the map. The player character doesn't need any tag. 
 
 Next, we need to set up the material, open **/Content/MiniMap/MapMaterial** and set the texture to the images that matches your map. 
 
-![Setting Map Material](https://s31.postimg.org/i7a6pmnaj/Screenshot_20160706_220130.png) 
+![Setting Map Material](https://s31.postimg.org/qg6wcwnu3/Screenshot_20160707_200624.png) 
 
 Now run the project, the Map should be working now. 
 
