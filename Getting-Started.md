@@ -18,9 +18,9 @@ You should get a confirmation that the assets have been migrates successfully:
 Open up **your-project** now and make sure that there is a **/Content/MiniMap/** directory and that it contains the three assets we've just migrated. You can close the UE4_Minimap project now. 
 
 ### Preparing the project
-In it's current version the the map texture that you use in the material is always centered at (aligned to) x=0,y=0 of the UE4 coordinate system, what does that mean? It means that when your level is starting at x=200,y=200 in UE4 and continues then down the positive x axis, then the texture which represents a map of this levekl must have this same proportional offset. 
+In it's current version the the map texture that you use in the material is always centered at (aligned to) x=0,y=0 of the UE4 coordinate system, what does that mean? It means that when your level is starting at x=200,y=200 in UE4 and continues then down the positive x axis, then the texture which represents a map of this level must have this same proportional offset. 
 
-Let's add some pictures. This is a professional drawing of the Unreal Engine TopDown Example, looking from top. Notice how the platform is not centered, but slightly moved up, that's default when you create this example project. The dimension of this platform in UE4 is 1500x2000.
+Let's add some pictures to the discussion. This is a professional drawing of the **Unreal Engine Top Down** Example, looking from top. Notice how the platform is not centered, but slightly moved up, that's default when you create this example project. The dimension of this platform in UE4 is 1500x2000.
 
 ![Level on the x and y plane in UE4](https://s31.postimg.org/65n2k9se3/map.png)
 
@@ -35,7 +35,7 @@ The final texture would look something like this:
 So, the texture used for the map, must be quadratic and a proportional representation of your level. The dimension of the texture is not important, though we will need it for calculation.
 
 ### Implementing the Widget
-In **your-project**, open up the Blueprint of your player character and add new **Sphere Collision** under Components, you may leave the default settings, just give it a meaningful name. The Sphere collision will be used to detect POIs in range.
+In **your-project**, open up the Blueprint of your player character and add new **Collision Sphere** under Components, you may leave the default settings, just give it a meaningful name. The Collision Sphere will be used to detect POIs in range of the player character.
 
 ![Adding Sphere Collision](https://s32.postimg.org/5wxbd0wd1/Screenshot_20160706_214415.png)
 
@@ -43,15 +43,15 @@ Next, under the **Begin Play** add following nodes:
 
 ![Creating the Minimap widget](https://s32.postimg.org/jqnhueoit/Screenshot_20160707_192911.png)
 
-Just add a CreateWidget node, the select the widget class to use, which is the MiniMapWidget, and add the output to the viewport. On the Create Widget node I have set two numbers, the first is 2000, this the LevelDimension mentioned eralier, as width and height are equal, it's enough to set only one of them. The second number is 494, this is the dimension of the texture I've used, which is 494x494 pixels, again, it's enough to set only one number.
+Just add a **CreateWidget** node, then select the widget class to use, which is the MiniMapWidget, and add the output to the **Viewport**. On the Create Widget node I have set two numbers, the first is 2000, this is the **LevelDimension** mentioned eralier, as width and height are equal, it's enough to set only one of them. The second number is **TextureDimension** set to 494, this is the dimension of the texture I've used, which is 494x494 pixels, again, it's enough to set only one number.
 
-The **POI_Tag** which is set in my example to **Enemy** is used to identify which actors should be tracked. You can use any string there but the same value must be set as tag under all your actors that you want to track later on the map. The player character doesn't need any tag. 
+The **POI_Tag** which is set in my example to "Enemy" is used to identify which actors should be tracked. You can use any string there but the same value must be set as tag under all your actors that you want to track later on the map. The player character doesn't need any tag. 
 
 Next, we need to set up the material, open **/Content/MiniMap/MapMaterial** and set the texture to the images that matches your map. 
 
 ![Setting Map Material](https://s31.postimg.org/qg6wcwnu3/Screenshot_20160707_200624.png) 
 
-Ok, the map should be working now. One last step is to add the correct tag to the pawns that we will track on the map. I've just created some dumpy actors and added tag "Enemy", which we have set in the previous step when creating the Widget.
+Ok, the map should be working now. One last step is to add the correct tag to the pawns that we will track on the map. I've just created some dump actors and added tag "Enemy", which we have set in the previous step when creating the Widget.
 
 ![Adding the tag to pawns.](https://s32.postimg.org/hhstn7gpx/Screenshot_20160707_201506.png)  
 
