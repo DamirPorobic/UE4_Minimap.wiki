@@ -22,15 +22,15 @@ In it's current version the the map texture that you use in the material is alwa
 
 Let's add some pictures. This is a professional drawing of the Unreal Engine TopDown Example, looking from top. Notice how the platform is not centered, but slightly moved up, that's default when you create this example project. The dimension of this platform in UE4 is 1500x2000.
 
-![Level on the x and y plane in UE4](https://s31.postimg.org/ewoky06ff/map.png)
+![Level on the x and y plane in UE4](https://s31.postimg.org/65n2k9se3/map.png)
 
 Now, when you want to represent this platform as a map, you need to cover a quadratic area, this would be the **dotted square**. Note that this is the smallest area that must be captured to have the whole platform covered and still have the quadratic form, you could capture more space as long the width and height are equal. The space that you have captured is the **LevelDimension**, in my case here it is 2000x2000, the width and height of the dotted square, we will need this value later.
 
-![Space that needs to be captured by the map](https://s32.postimg.org/tdeovvz3p/map2.png)
+![Space that needs to be captured by the map](https://s31.postimg.org/ajge4v763/map2.png)
 
 The final texture would look something like this:
 
-![Final texture](https://s32.postimg.org/ikgbrrf2t/map3.png)
+![Final texture](https://s32.postimg.org/pc99h93p1/map3.png)
 
 So, the texture used for the map, must be quadratic and a proportional representation of your level. The dimension of the texture is not important, though we will need it for calculation.
 
