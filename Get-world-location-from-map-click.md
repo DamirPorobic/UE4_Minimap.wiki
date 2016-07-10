@@ -1,4 +1,4 @@
-## Get world location from map click
+### Introduction 
 In this section I will explain quickly how to bind and event to event dispatcher and get the corresponding world location for the location clicked on the map. The Event dispatcher returns a vector representing the world location though with z=0, which is not surprising if you consider that the map is 2D. The second parameter that the dispatcher returns is a 2D Vector representing the click location on the map.
 
 We continue here where the "Getting Started" section has finished, please refer to this wiki page for instruction on how to set up the project.
