@@ -2,14 +2,16 @@
 In this section I will try to explain how to implement the Minimap Widget in an example project, I presume you have already downloaded the the UE4_Minimap project, opened it up in UE4 and have created a new project in UE4 where you will implement the Minimap, further called **your-project**.
 
 ### Migrate Widgets and Material
-First, we need to migrate the widgets and material. Open **Content/MiniMap/** and select with Ctrl+LeftMouseClick the three assets:
-- MapMaterial
+First, we need to migrate the widgets and material. Open **Content/MiniMap/** and select with Ctrl+LMB the three assets:
+- MapMaterial_M
 - MiniMapWidget
+- POI_Type_S
 - POI_Widget
+- view_angle_T
 
-Next, RightMouseClick one of the three assets and select **Asset Action -> Migrate...** a new Window will open where you need to select the content directory of your **your-project** and confirm.
+Next, RMB Click one of the three assets and select **Asset Action -> Migrate...** a new Window will open which informs you what assets will be migrated, confirm that, this will open a new window where you need to select the content directory of **your-project** and confirm.
 
-![Migrate Assets](https://s32.postimg.org/w75e36rvp/Screenshot_20160706_203332.png)
+![Migrate Assets](http://i.imgur.com/mCgWtQU.png)
 
 You should get a confirmation that the assets have been migrates successfully:
 
@@ -41,22 +43,21 @@ In **your-project**, open up the Blueprint of your player character and add new 
 
 Next, under the **Begin Play** add following nodes:
 
-![Creating the Minimap widget](https://s32.postimg.org/jqnhueoit/Screenshot_20160707_192911.png)
+![Creating the Minimap widget](http://i.imgur.com/nEsRBqB.png)
 
-Just add a **CreateWidget** node, then select the widget class to use, which is the MiniMapWidget, and add the output to the **Viewport**. On the Create Widget node I have set two numbers, the first is 2000, this is the **LevelDimension** mentioned eralier, as width and height are equal, it's enough to set only one of them. The second number is **TextureDimension** set to 494, this is the dimension of the texture I've used, which is 494x494 pixels, again, it's enough to set only one number.
-
-The **POI_Tag** which is set in my example to "Enemy" is used to identify which actors should be tracked. You can use any string there but the same value must be set as tag under all your actors that you want to track later on the map. The player character doesn't need any tag. 
+Let's start with adding a **CreateWidget** node, here we will create a new MiniMapWidget so select the widget class to use, which is the **MiniMapWidget**, assign it to a variable for later use and add the output to the **Viewport**. On the **Create Widget** node we need to change some default values, the first is **LevelDimension**, which I have set to 2000, this is Level Dimension for this project, yours may differ, please refer to previous section for better understanding. The second value that we need to change is **TextureDimension** which I have set to 429, this is the dimension of the texture I've used, which is 494x494 pixels, it's enough to set only one number as **u** and **v** must be equal. 
+The last part on this picture that requires some explanation is the **Make Array** and **Make POI_Type_S**. The **Dynamic POI Type** parameter under the **Create Widget** is used to define different kind of dynamic POIs. For every type of dynamic POI you have you need to decide what Tag you will use, what color and if the POI should blink on the map. The Tag must be also set under the actors that you use, we will come to this step later. In my example I only want to have one type of POI, those should be red and should not blink, the tag that I have picked for those POIs is "Red" though the name could be anything as long as it matches the tag under the actor.
 
 Next, we need to set up the material, open **/Content/MiniMap/MapMaterial** and set the texture to the images that matches your map. 
 
 ![Setting Map Material](https://s31.postimg.org/qg6wcwnu3/Screenshot_20160707_200624.png) 
 
-Ok, the map should be working now. One last step is to add the correct tag to the pawns that we will track on the map. I've just created some dump actors and added tag "Enemy", which we have set in the previous step when creating the Widget.
+Ok, the map should be working now. One last step is to add the correct **tag** to the pawns that we will track on the map. I've just created some dump actors and added tag "Red", which we have set in the previous step when creating the Widget.
 
-![Adding the tag to pawns.](https://s32.postimg.org/hhstn7gpx/Screenshot_20160707_201506.png)  
+![Adding the tag to pawns.](http://i.imgur.com/IKCwUi4.png)  
 
 Voilà, you may hit play and check out how the map works.
 
-![Presenting the map](https://s31.postimg.org/xbbil60d7/Screenshot_20160707_202029.png)
+![Presenting the map](http://i.imgur.com/LLlNnFH.png)
 
 Love, Damir
