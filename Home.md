@@ -38,6 +38,9 @@ Open up the small mini map and present only static POIs like land marks.
 **Customizable icons for POIs**  
 Use different icons for POIs instead of only changing colors.
 
+**Changing texture maps on during game**
+Some option to change maps during game in cases like changed environment or different floors  
+
 
 
 
